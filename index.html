@@ -25,7 +25,9 @@
 @media (prefers-color-scheme:dark){
   :root{--bg:#0a0a0c;--surface:#141417;--ink:#f4f4f6;--muted:#a9adb8;--line:#26262c;--accent:#ff2e9a;--cyan:#22d3e0;--orange:#ff8a1e}
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -421,6 +423,11 @@ footer a:hover{color:var(--accent-2)}
 <a class="float-wa" href="https://wa.me/212645173776?text=Bonjour%20Soci%C3%A9t%C3%A9%20Design%20Fares%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">Devis WhatsApp</a>
 
 <script>
+['contextmenu','dragstart','selectstart','copy'].forEach(function (evt) {
+  document.addEventListener(evt, function (e) {
+    if (!e.target.closest('input,textarea,select')) e.preventDefault();
+  });
+});
 document.getElementById('quoteForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var type = document.getElementById('qType').value;
